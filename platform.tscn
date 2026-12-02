@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b62633ppsrabt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ajho"]
+size = Vector2(200, 35)
+
+[node name="Platform" type="StaticBody2D" unique_id=2146326694]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1671855843]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_5ajho")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=745330119]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
