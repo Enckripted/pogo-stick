@@ -9,8 +9,9 @@ size = Vector2(62, 125)
 [node name="Player" type="CharacterBody2D" unique_id=1838598695]
 collision_layer = 0
 script = ExtResource("1_4flbx")
-MIN_BOUNCE_VEL = 500
+MIN_BOUNCE_VEL = 500.0
 BOUNCE_LOSS = 0.8
+TURN_SPEED_RAD = 3.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=854618978]
 position = Vector2(0, 0.5)
@@ -19,3 +20,5 @@ shape = SubResource("RectangleShape2D_onrkg")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1673158463]
 scale = Vector2(0.5, 1)
 texture = ExtResource("2_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1705604601]
