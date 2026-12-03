@@ -11,6 +11,8 @@ const JUMP_VELOCITY = -400.0
 
 @export var TURN_SPEED_RAD: float
 
+@export var MAX_ANGLE: float
+
 @onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
 
 var charge := 0.0
@@ -23,11 +25,17 @@ func handle_charge(charge_held: bool, delta: float):
 	charge = min(CHARGE_TIME, charge+delta)
 """
 
-func collision_is_floor(collision: KinematicCollision2D) -> bool:
-	print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
+func collision_should_kill(collision: KinematicCollision2D) -> bool:
+	if collision.get_collider() is TileMapLayer:
+		var tile_map = collision.get_collider() as TileMapLayer
+		var coord = tile_map.get_coords_for_body_rid(collision.get_collider_rid())
+		var tile = tile_map.get_cell_tile_data(coord)
+		if tile.get_custom_data("kills"):
+			return true
 	
+	print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
 	var angle = collision.get_angle(up_direction)
-	return angle <= deg_to_rad(floor_max_angle)
+	return angle > deg_to_rad(floor_max_angle)
 
 func start_at_spawn():
 	if not spawn_point:
@@ -52,7 +60,7 @@ func bounce():
 	
 func _ready() -> void:
 	start_at_spawn()
-	floor_max_angle = 75
+	floor_max_angle = MAX_ANGLE
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -62,10 +70,11 @@ func _physics_process(delta: float) -> void:
 	
 	up_direction = Vector2.UP.rotated(rotation)
 	var collision := move_and_collide(velocity * delta)
-	if collision and collision_is_floor(collision):
-		bounce()
-	elif collision:
+
+	if collision and collision_should_kill(collision):
 		die()
+	elif collision:
+		bounce()
 	else:
 		velocity += get_gravity() * delta
 		
