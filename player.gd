@@ -11,6 +11,8 @@ const JUMP_VELOCITY = -400.0
 
 @export var TURN_SPEED_RAD: float
 
+@onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
+
 var charge := 0.0
 
 """
@@ -27,9 +29,18 @@ func collision_is_floor(collision: KinematicCollision2D) -> bool:
 	var angle = collision.get_angle(up_direction)
 	return angle <= deg_to_rad(floor_max_angle)
 
-func die():
-	print("TODO: die")
+func start_at_spawn():
+	if not spawn_point:
+		printerr("No spawn point set.")
+		return
+	position = spawn_point.position
+	velocity = Vector2.ZERO
+	rotation = 0
 
+
+func die():
+	start_at_spawn()
+	
 func bounce():
 	#neg is up
 	var bounce_dir = Vector2.UP.rotated(rotation)
@@ -40,7 +51,8 @@ func bounce():
 	velocity = bounce_dir * (bounce_mag)#+charge_mag)
 	
 func _ready() -> void:
-	floor_max_angle = 60
+	start_at_spawn()
+	floor_max_angle = 75
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
