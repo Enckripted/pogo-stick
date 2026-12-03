@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7rk0rcenu1lr"]
 
 [ext_resource type="Script" uid="uid://cc07h1jmgs6od" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="Texture2D" uid="uid://btxpi8iuli1oh" path="res://icon.svg" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://i3souwahtjyo" path="res://sprites/bounce_temp.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(62, 125)
@@ -20,7 +20,7 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_onrkg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1673158463]
-scale = Vector2(0.5, 1)
+scale = Vector2(0.48, 0.48)
 texture = ExtResource("2_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1705604601]
