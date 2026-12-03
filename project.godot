@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="pogo stick"
-run/main_scene="uid://qtg1333obcel"
+run/main_scene="uid://cermmqsetpvx1"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -24,6 +24,7 @@ window/stretch/aspect="expand"
 
 2d_physics/layer_1="walls"
 2d_physics/layer_2="killers"
+2d_physics/layer_3="player"
 
 [physics]
 

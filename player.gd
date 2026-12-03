@@ -1,4 +1,7 @@
+class_name Player
 extends CharacterBody2D
+
+signal die
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -46,7 +49,7 @@ func start_at_spawn():
 	rotation = 0
 
 
-func die():
+func kill_player():
 	start_at_spawn()
 	
 func bounce():
@@ -61,6 +64,7 @@ func bounce():
 func _ready() -> void:
 	start_at_spawn()
 	floor_max_angle = MAX_ANGLE
+	die.connect(kill_player)
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -72,7 +76,7 @@ func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 
 	if collision and collision_should_kill(collision):
-		die()
+		kill_player()
 	elif collision:
 		bounce()
 	else:

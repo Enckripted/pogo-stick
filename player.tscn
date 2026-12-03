@@ -7,7 +7,7 @@
 size = Vector2(62, 125)
 
 [node name="Player" type="CharacterBody2D" unique_id=1838598695]
-collision_layer = 0
+collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_4flbx")
 MIN_BOUNCE_VEL = 500.0
