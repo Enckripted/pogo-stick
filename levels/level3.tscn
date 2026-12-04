@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_udvx3"]
 [ext_resource type="PackedScene" uid="uid://b62633ppsrabt" path="res://platform.tscn" id="4_1xfnq"]
 [ext_resource type="PackedScene" uid="uid://ccsc85cbs5gg1" path="res://entities/bat_enemy.tscn" id="5_cpie4"]
+[ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="6_udvx3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_0fm5q")
@@ -90,3 +91,5 @@ curve = SubResource("Curve2D_udvx3")
 
 [node name="BatEnemy" parent="Path2D" unique_id=1664211470 instance=ExtResource("5_cpie4")]
 position = Vector2(-326, 408)
+
+[node name="CanvasLayer" parent="." unique_id=361409022 instance=ExtResource("6_udvx3")]

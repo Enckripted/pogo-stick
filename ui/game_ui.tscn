@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bewbuk2m1nycs"]
 
-[ext_resource type="Script" uid="uid://bg07pyikmg1j8" path="res://game_ui.gd" id="1_ue6oa"]
+[ext_resource type="Script" uid="uid://bg07pyikmg1j8" path="res://ui/game_ui.gd" id="1_ue6oa"]
 
-[node name="GameUi" type="Control" unique_id=639860585]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=361409022]
+
+[node name="GameUi" type="Control" parent="." unique_id=639860585]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,12 +13,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ue6oa")
 
-[node name="DiedUi" type="Control" parent="." unique_id=1457218288]
+[node name="DiedUi" type="Control" parent="GameUi" unique_id=1457218288]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LabelRespawn" type="Label" parent="DiedUi" unique_id=744391530]
+[node name="LabelRespawn" type="Label" parent="GameUi/DiedUi" unique_id=744391530]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -34,7 +36,7 @@ text = "Press [Space] to respawn"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelDied" type="Label" parent="DiedUi" unique_id=541493695]
+[node name="LabelDied" type="Label" parent="GameUi/DiedUi" unique_id=541493695]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

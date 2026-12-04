@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b450ghmgcy8d0"]
 
-[ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://game_ui.tscn" id="1_63c5o"]
+[ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="1_63c5o"]
 [ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://player.tscn" id="1_ew5uy"]
 [ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://terrain.tscn" id="2_ew5uy"]
 
@@ -13,6 +13,4 @@
 [node name="Terrain" parent="." unique_id=1765638203 instance=ExtResource("2_ew5uy")]
 tile_map_data = PackedByteArray("AAD8/wMAAAABAAAAAAD9/wMAAAABAAAAAAD+/wMAAAABAAAAAAD//wMAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAIAAAAAAAMAAAAFAAIAAAAAAAMAAAAEAAMAAAABAAAAAAAFAAMAAAABAAAAAAD7/wMAAAABAAAAAAD6/wMAAAABAAAAAAA=")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1782758793]
-
-[node name="GameUi" parent="CanvasLayer" unique_id=639860585 instance=ExtResource("1_63c5o")]
+[node name="GameUi" parent="." unique_id=639860585 instance=ExtResource("1_63c5o")]

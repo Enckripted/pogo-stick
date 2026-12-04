@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_b3oru"]
 [ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://assets/Tileset_Cave.png" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cermmqsetpvx1" path="res://levels/level2.tscn" id="4_ua5ty"]
+[ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="5_61w3m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ua5ty"]
 texture = ExtResource("4_1bvp3")
@@ -76,3 +77,5 @@ position = Vector2(-435, 391)
 [node name="FinishArea" parent="." unique_id=1325383248 instance=ExtResource("3_b3oru")]
 position = Vector2(-23, 407)
 next_scene = ExtResource("4_ua5ty")
+
+[node name="CanvasLayer" parent="." unique_id=361409022 instance=ExtResource("5_61w3m")]

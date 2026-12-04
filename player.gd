@@ -90,7 +90,7 @@ func _ready() -> void:
 	die.connect(kill_player)
 	pogo_area.body_entered.connect(_pogo_on_body_enter)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	#TODO: create UI to show that the player is dead and press space to respawn
 	if dead and Input.is_action_just_pressed("ui_accept"):
 		respawn_player()
