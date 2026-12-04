@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="pogo stick"
-run/main_scene="uid://cermmqsetpvx1"
+run/main_scene="uid://qtg1333obcel"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

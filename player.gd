@@ -13,20 +13,49 @@ const JUMP_VELOCITY = -400.0
 @export var CHARGE_TIME: float
 
 @export var TURN_SPEED_RAD: float
+@export var DEATH_SPEED_RAD_RANGE: float
 
 @export var MAX_ANGLE: float
 
+@export var ragdoll_scene: PackedScene
+
+@onready var sprite := $Sprite2D as Sprite2D
 @onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
 
-var charge := 0.0
+var dead := false
+var current_ragdoll: RigidBody2D
 
-"""
-func handle_charge(charge_held: bool, delta: float):
-	if charge_held:
-		charge = max(0, charge-delta)
+func start_at_spawn():
+	if not spawn_point:
+		printerr("No spawn point set.")
 		return
-	charge = min(CHARGE_TIME, charge+delta)
-"""
+	position = spawn_point.position
+	velocity = Vector2.ZERO
+	rotation = 0
+
+func spawn_ragdoll():
+	current_ragdoll = ragdoll_scene.instantiate()
+	current_ragdoll.position = position
+	current_ragdoll.rotation = rotation
+	current_ragdoll.linear_velocity = velocity
+	current_ragdoll.angular_velocity = randf_range(-1, 1) * DEATH_SPEED_RAD_RANGE
+	get_tree().current_scene.add_child(current_ragdoll)
+
+func despawn_ragdoll():
+	current_ragdoll.queue_free()
+	current_ragdoll = null
+
+func kill_player():
+	dead = true
+	sprite.visible = false
+	spawn_ragdoll()
+
+func respawn_player():
+	dead = false
+	sprite.visible = true
+	start_at_spawn()
+	if current_ragdoll:
+		despawn_ragdoll()
 
 func collision_should_kill(collision: KinematicCollision2D) -> bool:
 	if collision.get_collider() is TileMapLayer:
@@ -39,39 +68,30 @@ func collision_should_kill(collision: KinematicCollision2D) -> bool:
 	print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
 	var angle = collision.get_angle(up_direction)
 	return angle > deg_to_rad(floor_max_angle)
-
-func start_at_spawn():
-	if not spawn_point:
-		printerr("No spawn point set.")
-		return
-	position = spawn_point.position
-	velocity = Vector2.ZERO
-	rotation = 0
-
-
-func kill_player():
-	start_at_spawn()
 	
 func bounce():
 	#neg is up
 	var bounce_dir = Vector2.UP.rotated(rotation)
 	var bounce_mag = max(MIN_BOUNCE_VEL, velocity.length() * BOUNCE_LOSS)
-	#var charge_mag = CHARGE_IMPULSE + charge/CHARGE_TIME
-
-	#print(bounce_dir, bounce_mag)#, " ", charge_mag)
-	velocity = bounce_dir * (bounce_mag)#+charge_mag)
+	velocity = bounce_dir * (bounce_mag)
 	
 func _ready() -> void:
 	start_at_spawn()
 	floor_max_angle = MAX_ANGLE
 	die.connect(kill_player)
 
+func _process(delta: float) -> void:
+	#TODO: create UI to show that the player is dead and press space to respawn
+	if dead and Input.is_action_just_pressed("ui_accept"):
+		respawn_player()
+
 func _physics_process(delta: float) -> void:
+	if dead: #if they are dead (and invisible) we dont want the camera to move
+		return
+	
 	var direction := Input.get_axis("ui_left", "ui_right")
 	rotation += TURN_SPEED_RAD * direction * delta
 
-	#handle_charge(Input.is_action_pressed("ui_up"), delta)
-	
 	up_direction = Vector2.UP.rotated(rotation)
 	var collision := move_and_collide(velocity * delta)
 

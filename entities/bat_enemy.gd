@@ -13,6 +13,9 @@ func _on_body_entered(body: PhysicsBody2D):
 	var player = body as Player
 	player.die.emit()
 
+func _ready() -> void:
+	bat_area.body_entered.connect(_on_body_entered)
+
 func _process(delta: float) -> void:
 	progress += speed * delta * (1 if forward else -1)
 	if progress_ratio == 1:

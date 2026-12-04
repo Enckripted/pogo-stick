@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://btxpi8iuli1oh" path="res://icon.svg" id="2_sv6ak"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
+size = Vector2(14, 14)
 
 [node name="BatEnemy" type="PathFollow2D" unique_id=1664211470]
 loop = false
@@ -11,9 +12,11 @@ script = ExtResource("1_crms7")
 speed = 50.0
 
 [node name="BatArea" type="Area2D" parent="." unique_id=297020183]
+collision_layer = 2
+collision_mask = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="BatArea" unique_id=1245070247]
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.12, 0.12)
 texture = ExtResource("2_sv6ak")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BatArea" unique_id=2024540364]

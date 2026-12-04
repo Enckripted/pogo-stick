@@ -2,7 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://Tileset_Cave.png" id="1_p1d34"]
 [ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://player.tscn" id="2_qyb5k"]
-[ext_resource type="PackedScene" uid="uid://ccsc85cbs5gg1" path="res://entities/bat_enemy.tscn" id="3_qyb5k"]
+[ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_qyb5k"]
+[ext_resource type="PackedScene" uid="uid://df8et1qenu7tm" path="res://levels/level3.tscn" id="4_py88r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_p1d34")
@@ -58,30 +59,21 @@ custom_data_layer_0/name = "kills"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_lquwl")
 
-[sub_resource type="Curve2D" id="Curve2D_p1d34"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -434, 350, 0, 0, 0, 0, -240, 350)
-}
-point_count = 2
-
 [node name="Main" type="Node2D" unique_id=527667796]
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=535440755]
 position = Vector2(1, 0)
-tile_map_data = PackedByteArray("AADj/xoAAAABAAAAAADk/xoAAAABAAAAAADl/xoAAAABAAAAAADm/xoAAAABAAAAAADn/xoAAAACAAAAAADn/xsAAAACAAEAAADo/xwAAAABAAAAAADp/xwAAAABAAAAAADq/xwAAAABAAAAAADj/xkAAAAFAAAAAADj/xgAAAAFAAEAAADk/xgAAAAGAAEAAADl/xgAAAAFAAAAAADm/xgAAAAFAAAAAADm/xkAAAAFAAAAAADl/xkAAAAFAAAAAADk/xkAAAAFAAAAAADn/xkAAAAFAAAAAADn/xgAAAAFAAAAAADo/xgAAAAFAAAAAADo/xkAAAAFAAAAAADo/xoAAAAFAAAAAADo/xsAAAABAAAAAADp/xsAAAABAAAAAADp/xoAAAAFAAAAAADq/xoAAAAFAAAAAADq/xkAAAAFAAAAAADp/xkAAAAFAAAAAADp/xgAAAAFAAAAAADq/xgAAAAFAAAAAADq/xsAAAABAAAAAADi/xkAAAACAAEAAADi/xgAAAACAAEAAADi/xoAAAADAAEAAADi/xcAAAACAAEAAADj/xcAAAAGAAEAAADk/xcAAAAGAAAAAADl/xcAAAAGAAEAAADm/xcAAAAGAAEAAADn/xcAAAAGAAEAAADo/xcAAAAGAAEAAADp/xcAAAAGAAEAAADq/xcAAAAGAAEAAADr/xwAAAABAAAAAADs/xwAAAABAAAAAADt/xwAAAABAAAAAADi/xQAAAADAAAAAADj/xQAAAABAAIAAADk/xQAAAABAAIAAADl/xQAAAABAAIAAADm/xQAAAABAAIAAADn/xQAAAABAAIAAADo/xQAAAABAAIAAADp/xQAAAABAAIAAADq/xQAAAABAAIAAADi/xUAAAACAAEAAADi/xYAAAACAAEAAADu/xwAAAAAAAMAAADv/xwAAAAAAAMAAAA=")
+tile_map_data = PackedByteArray("AADj/xoAAAABAAAAAADk/xoAAAABAAAAAADl/xoAAAABAAAAAADm/xoAAAABAAAAAADn/xoAAAACAAAAAADj/xkAAAAFAAAAAADj/xgAAAAFAAEAAADk/xgAAAAGAAEAAADl/xgAAAAFAAAAAADm/xgAAAAFAAAAAADm/xkAAAAFAAAAAADl/xkAAAAFAAAAAADk/xkAAAAFAAAAAADn/xkAAAAFAAAAAADn/xgAAAAFAAAAAADo/xgAAAAFAAAAAADo/xkAAAAFAAAAAADq/xkAAAABAAAAAADp/xkAAAABAAAAAADp/xgAAAAFAAAAAADq/xgAAAAFAAAAAADi/xkAAAACAAEAAADi/xgAAAACAAEAAADi/xoAAAADAAEAAADi/xcAAAACAAEAAADj/xcAAAAGAAEAAADk/xcAAAAGAAAAAADl/xcAAAAGAAEAAADm/xcAAAAGAAEAAADn/xcAAAAGAAEAAADo/xcAAAAGAAEAAADp/xcAAAAGAAEAAADq/xcAAAAGAAEAAADi/xQAAAADAAAAAADj/xQAAAABAAIAAADk/xQAAAABAAIAAADl/xQAAAABAAIAAADm/xQAAAABAAIAAADn/xQAAAABAAIAAADo/xQAAAABAAIAAADp/xQAAAABAAIAAADq/xQAAAABAAIAAADi/xUAAAACAAEAAADi/xYAAAACAAEAAADo/xoAAAABAAAAAADp/xoAAAABAAAAAADq/xoAAAABAAAAAADr/xkAAAABAAAAAADs/xkAAAABAAAAAADr/xgAAAABAAAAAADs/xgAAAABAAAAAADt/xgAAAABAAAAAADt/xcAAAABAAAAAADu/xcAAAABAAAAAADv/xcAAAABAAAAAADw/xcAAAABAAAAAAD1/xQAAAAAAAEAAAD1/xUAAAAAAAEAAAD1/xYAAAAAAAEAAAD1/xcAAAAAAAEAAAD1/xgAAAAAAAEAAAD1/xkAAAAAAAEAAAD1/xoAAAAAAAEAAAD1/xsAAAAAAAEAAAD1/xwAAAAAAAEAAAD1/x0AAAAAAAEAAAD1/x4AAAAAAAEAAAD1/x8AAAAAAAEAAADy/x8AAAAAAAMAAADz/x8AAAAAAAMAAAD0/x8AAAAAAAMAAADx/x8AAAABAAAAAADw/x8AAAABAAAAAADv/x8AAAABAAAAAADu/x8AAAABAAAAAADt/x8AAAABAAAAAADs/x8AAAABAAAAAAA=")
 tile_set = SubResource("TileSet_bn5ri")
 physics_quadrant_size = 1
 
 [node name="Player" parent="." unique_id=1838598695 instance=ExtResource("2_qyb5k")]
 position = Vector2(-435, 394)
-scale = Vector2(0.25, 0.25)
-MIN_BOUNCE_VEL = 100.0
+MIN_BOUNCE_VEL = 110.0
 
 [node name="Spawn" type="Node2D" parent="." unique_id=1990129117]
 position = Vector2(-435, 391)
 
-[node name="Path2D" type="Path2D" parent="." unique_id=110883841]
-curve = SubResource("Curve2D_p1d34")
-
-[node name="BatEnemy" parent="Path2D" unique_id=1664211470 instance=ExtResource("3_qyb5k")]
-position = Vector2(-434, 350)
+[node name="FinishArea" parent="." unique_id=1325383248 instance=ExtResource("3_qyb5k")]
+position = Vector2(-295, 472)
+next_scene = ExtResource("4_py88r")
