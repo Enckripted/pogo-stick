@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://df8et1qenu7tm"]
 
-[ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://Tileset_Cave.png" id="1_0fm5q"]
+[ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://assets/Tileset_Cave.png" id="1_0fm5q"]
 [ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://player.tscn" id="2_cpie4"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_udvx3"]
-[ext_resource type="PackedScene" uid="uid://cermmqsetpvx1" path="res://levels/level2.tscn" id="4_1xfnq"]
+[ext_resource type="PackedScene" uid="uid://b62633ppsrabt" path="res://platform.tscn" id="4_1xfnq"]
 [ext_resource type="PackedScene" uid="uid://ccsc85cbs5gg1" path="res://entities/bat_enemy.tscn" id="5_cpie4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]

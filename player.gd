@@ -20,10 +20,14 @@ const JUMP_VELOCITY = -400.0
 @export var ragdoll_scene: PackedScene
 
 @onready var sprite := $Sprite2D as Sprite2D
+@onready var pogo_area := $Pogo as Area2D
 @onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
 
 var dead := false
 var current_ragdoll: RigidBody2D
+
+func _pogo_on_body_enter(_body: Node2D):
+	bounce()
 
 func start_at_spawn():
 	if not spawn_point:
@@ -58,6 +62,10 @@ func respawn_player():
 		despawn_ragdoll()
 
 func collision_should_kill(collision: KinematicCollision2D) -> bool:
+	if collision.get_collider() != self:
+		return true
+	return false
+	"""
 	if collision.get_collider() is TileMapLayer:
 		var tile_map = collision.get_collider() as TileMapLayer
 		var coord = tile_map.get_coords_for_body_rid(collision.get_collider_rid())
@@ -65,9 +73,10 @@ func collision_should_kill(collision: KinematicCollision2D) -> bool:
 		if tile.get_custom_data("kills"):
 			return true
 	
-	print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
-	var angle = collision.get_angle(up_direction)
-	return angle > deg_to_rad(floor_max_angle)
+	#print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
+	#var angle = collision.get_angle(up_direction)
+	#return angle > deg_to_rad(floor_max_angle)
+	return false"""
 	
 func bounce():
 	#neg is up
@@ -79,6 +88,7 @@ func _ready() -> void:
 	start_at_spawn()
 	floor_max_angle = MAX_ANGLE
 	die.connect(kill_player)
+	pogo_area.body_entered.connect(_pogo_on_body_enter)
 
 func _process(delta: float) -> void:
 	#TODO: create UI to show that the player is dead and press space to respawn
@@ -86,7 +96,7 @@ func _process(delta: float) -> void:
 		respawn_player()
 
 func _physics_process(delta: float) -> void:
-	if dead: #if they are dead (and invisible) we dont want the camera to move
+	if dead: # if they are dead (and invisible) we dont want the camera to move
 		return
 	
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -95,10 +105,7 @@ func _physics_process(delta: float) -> void:
 	up_direction = Vector2.UP.rotated(rotation)
 	var collision := move_and_collide(velocity * delta)
 
-	if collision and collision_should_kill(collision):
+	if !dead and collision and collision_should_kill(collision):
 		kill_player()
-	elif collision:
-		bounce()
 	else:
 		velocity += get_gravity() * delta
-		

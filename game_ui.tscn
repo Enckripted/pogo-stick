@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bewbuk2m1nycs"]
+
+[ext_resource type="Script" uid="uid://bg07pyikmg1j8" path="res://game_ui.gd" id="1_ue6oa"]
+
+[node name="GameUi" type="Control" unique_id=639860585]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ue6oa")
+
+[node name="DiedUi" type="Control" parent="." unique_id=1457218288]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LabelRespawn" type="Label" parent="DiedUi" unique_id=744391530]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 465.0
+offset_top = 392.5
+offset_right = 719.0
+offset_bottom = 438.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+text = "Press [Space] to respawn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDied" type="Label" parent="DiedUi" unique_id=541493695]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 498.0
+offset_top = 186.5
+offset_right = 686.0
+offset_bottom = 244.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "You died!"
+horizontal_alignment = 1
+vertical_alignment = 1

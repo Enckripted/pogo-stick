@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://player.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_b3oru"]
-[ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://Tileset_Cave.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://assets/Tileset_Cave.png" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cermmqsetpvx1" path="res://levels/level2.tscn" id="4_ua5ty"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ua5ty"]
 texture = ExtResource("4_1bvp3")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -57,7 +57,7 @@ physics_layer_1/collision_layer = 2
 physics_layer_1/collision_mask = 0
 custom_data_layer_0/name = "kills"
 custom_data_layer_0/type = 1
-sources/0 = SubResource("TileSetAtlasSource_lquwl")
+sources/0 = SubResource("TileSetAtlasSource_ua5ty")
 
 [node name="Main" type="Node2D" unique_id=527667796]
 
