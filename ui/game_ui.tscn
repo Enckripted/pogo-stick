@@ -56,7 +56,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LevelComplete" type="Control" parent="GameUi" unique_id=1108238991]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -87,13 +86,31 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 465.0
-offset_top = 442.5
+offset_top = 422.5
 offset_right = 719.0
-offset_bottom = 488.5
+offset_bottom = 468.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 21
 text = "[Space] to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelContinue2" type="Label" parent="GameUi/LevelComplete" unique_id=2025455459]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 465.0
+offset_top = 452.5
+offset_right = 719.0
+offset_bottom = 498.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+text = "[R] to retry level"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -117,11 +134,16 @@ vertical_alignment = 1
 
 [node name="StopwatchLabel" type="Label" parent="GameUi" unique_id=341851235]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 23.0
-grow_horizontal = 0
-text = "0:00.0"
-horizontal_alignment = 2
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -27.5
+offset_top = -73.0
+offset_right = 27.5
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "99:99.9"
+horizontal_alignment = 1

@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody2D
 
 signal die
+signal win
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -17,6 +18,8 @@ const JUMP_VELOCITY = -400.0
 
 @export var MAX_ANGLE: float
 
+@export var GOD_MODE: bool
+
 @export var ragdoll_scene: PackedScene
 
 @onready var sprite := $Sprite2D as Sprite2D
@@ -24,10 +27,19 @@ const JUMP_VELOCITY = -400.0
 @onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
 
 var dead := false
+var won := false
 var current_ragdoll: RigidBody2D
 
 func _pogo_on_body_enter(_body: Node2D):
+	if dead or won:
+		return
 	bounce()
+
+func _on_win():
+	velocity = Vector2.ZERO
+	rotation = 0
+	won = true
+	print(won)
 
 func start_at_spawn():
 	if not spawn_point:
@@ -49,19 +61,20 @@ func despawn_ragdoll():
 	current_ragdoll.queue_free()
 	current_ragdoll = null
 
-func kill_player():
-	if dead:
+func try_kill_player():
+	if GOD_MODE or won or dead:
 		return
 	dead = true
 	sprite.visible = false
 	spawn_ragdoll()
 
 func respawn_player():
-	dead = false
+	get_tree().reload_current_scene()
+	"""dead = false
 	sprite.visible = true
 	start_at_spawn()
 	if current_ragdoll:
-		despawn_ragdoll()
+		despawn_ragdoll()"""
 
 func collision_should_kill(collision: KinematicCollision2D) -> bool:
 	if collision.get_collider() != self:
@@ -90,25 +103,29 @@ func bounce():
 func _ready() -> void:
 	start_at_spawn()
 	floor_max_angle = MAX_ANGLE
-	die.connect(kill_player)
+	die.connect(try_kill_player)
+	win.connect(_on_win)
 	pogo_area.body_entered.connect(_pogo_on_body_enter)
 
 func _process(_delta: float) -> void:
 	#TODO: create UI to show that the player is dead and press space to respawn
-	if dead and Input.is_action_just_pressed("ui_accept"):
+	var accepted = Input.is_action_just_pressed("ui_accept") 
+	if dead and accepted:
 		respawn_player()
 
 func _physics_process(delta: float) -> void:
 	if dead: # if they are dead (and invisible) we dont want the camera to move
 		return
 	
-	var direction := Input.get_axis("ui_left", "ui_right")
-	rotation += TURN_SPEED_RAD * direction * delta
+	if not won:
+		var direction := Input.get_axis("ui_left", "ui_right")
+		rotation += TURN_SPEED_RAD * direction * delta
 
 	up_direction = Vector2.UP.rotated(rotation)
 	var collision := move_and_collide(velocity * delta)
 
-	if !dead and collision and collision_should_kill(collision):
-		kill_player()
+	#won is set on win screen, so don't kill them then
+	if collision and collision_should_kill(collision):
+		try_kill_player()
 	else:
 		velocity += get_gravity() * delta

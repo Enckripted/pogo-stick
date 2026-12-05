@@ -1,6 +1,7 @@
 extends Control
 
 @onready var died_ui := $DiedUi as Control
+@onready var won_ui := $LevelComplete as Control
 @onready var stopwatch_label := $StopwatchLabel as Label
 @onready var final_time_label := $LevelComplete/LabelTime as Label
 
@@ -16,4 +17,7 @@ func get_time_text(secs: float) -> String:
 func _process(_delta: float) -> void:
 	stopwatch_label.text = get_time_text(stopwatch.elapsed)
 
+	assert(not (player.won and player.dead))
+	won_ui.visible = player.won
+	stopwatch_label.visible = not player.won
 	died_ui.visible = player.dead
