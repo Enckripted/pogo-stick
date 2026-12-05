@@ -42,4 +42,4 @@ retry_level={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0.19339156, 0.10141603, 0, 1)
+environment/defaults/default_clear_color=Color(0.19731382, 0.28593895, 0.32092384, 1)

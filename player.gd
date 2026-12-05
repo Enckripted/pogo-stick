@@ -23,6 +23,7 @@ const JUMP_VELOCITY = -400.0
 @export var ragdoll_scene: PackedScene
 
 @onready var sprite := $Sprite2D as Sprite2D
+@onready var audio_player := $BounceSoundStream as AudioStreamPlayer2D
 @onready var pogo_area := $Pogo as Area2D
 @onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
 
@@ -99,6 +100,8 @@ func bounce():
 	var bounce_dir = Vector2.UP.rotated(rotation)
 	var bounce_mag = max(MIN_BOUNCE_VEL, velocity.length() * BOUNCE_LOSS)
 	velocity = bounce_dir * (bounce_mag)
+
+	audio_player.play(0)
 	
 func _ready() -> void:
 	start_at_spawn()

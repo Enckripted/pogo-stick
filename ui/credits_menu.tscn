@@ -26,7 +26,13 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="VBoxContainer" unique_id=591296683]
 layout_mode = 2
-text = "DON'T FORGET TO CREDIT THE TILESET BEFORE RELEASE"
+text = "Cave Tileset by gtkampos (itch)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=163380756]
+layout_mode = 2
+text = "Boing Spring Mouth harp 04-20-13 4 by pan14"
 horizontal_alignment = 1
 vertical_alignment = 1
 
