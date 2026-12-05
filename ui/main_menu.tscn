@@ -32,7 +32,7 @@ offset_bottom = 115.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Play"
-scene_path = "res://levels/level1.tscn"
+scene_path = "res://ui/tutorial.tscn"
 
 [node name="CreditsButton" parent="." unique_id=193828195 instance=ExtResource("1_0dkrt")]
 anchors_preset = 8

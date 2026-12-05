@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://c7u4jopwfxlah"]
+
+[ext_resource type="Texture2D" uid="uid://i3souwahtjyo" path="res://sprites/bounce_temp.png" id="1_ket05"]
+[ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/scene_travel_button.tscn" id="2_wct7o"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=285668787]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1505821093]
+z_index = -10
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Header" type="Label" parent="." unique_id=2135235995]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.5
+offset_top = 20.0
+offset_right = 137.5
+offset_bottom = 87.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "How to Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel1" type="Control" parent="." unique_id=1286984773]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 63.0
+offset_top = 128.0
+offset_right = 363.0
+offset_bottom = 488.0
+
+[node name="BounceTemp" type="Sprite2D" parent="Panel1" unique_id=1417632365]
+position = Vector2(125, 135)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_ket05")
+
+[node name="Label" type="RichTextLabel" parent="Panel1" unique_id=210278977]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 0
+offset_top = 270.0
+offset_right = 300.0
+offset_bottom = 360.0
+bbcode_enabled = true
+text = "Control your pogo stick with [Left Arrow] and [Right Arrow]. It even works in midair!"
+
+[node name="Panel2" type="Control" parent="." unique_id=652883110]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 426.0
+offset_top = 128.0
+offset_right = 726.0
+offset_bottom = 488.0
+
+[node name="BounceTemp" type="Sprite2D" parent="Panel2" unique_id=1359488682]
+position = Vector2(125, 135)
+rotation = 0.5235988
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_ket05")
+
+[node name="Label" type="RichTextLabel" parent="Panel2" unique_id=523649859]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 0
+offset_top = 270.0
+offset_right = 300.0
+offset_bottom = 360.0
+bbcode_enabled = true
+text = "If you come into contact with a cave wall or any bats you will [b][color=red]die instantly[/color][/b]."
+
+[node name="ColorRect" type="ColorRect" parent="Panel2" unique_id=342250756]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 22.0
+offset_right = 230.0
+offset_bottom = 230.0
+color = Color(0.35276625, 0.11314695, 0.013793046, 1)
+
+[node name="Label2" type="Label" parent="Panel2" unique_id=1233551827]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 55.0
+offset_right = 84.0
+offset_bottom = 78.0
+text = "*dies*"
+
+[node name="Panel3" type="Control" parent="." unique_id=1789688606]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 789.0
+offset_top = 128.0
+offset_right = 1089.0
+offset_bottom = 488.0
+
+[node name="BounceTemp" type="Sprite2D" parent="Panel3" unique_id=1335466403]
+position = Vector2(125, 135)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_ket05")
+
+[node name="Label" type="RichTextLabel" parent="Panel3" unique_id=1043663633]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 0
+offset_top = 270.0
+offset_right = 300.0
+offset_bottom = 360.0
+bbcode_enabled = true
+text = "Follow the red flags so you can make it back home and beat the game!"
+
+[node name="SceneTravelButton" parent="." unique_id=76028848 instance=ExtResource("2_wct7o")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -131.0
+offset_right = 70.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "OK"
+scene_path = "res://levels/level1.tscn"

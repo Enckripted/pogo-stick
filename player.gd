@@ -40,7 +40,6 @@ func _on_win():
 	velocity = Vector2.ZERO
 	rotation = 0
 	won = true
-	print(won)
 
 func start_at_spawn():
 	if not spawn_point:
@@ -83,18 +82,7 @@ func collision_should_kill(collision: KinematicCollision2D) -> bool:
 
 	var angle = collision.get_angle(up_direction)
 	return angle > deg_to_rad(floor_max_angle)
-	"""
-	if collision.get_collider() is TileMapLayer:
-		var tile_map = collision.get_collider() as TileMapLayer
-		var coord = tile_map.get_coords_for_body_rid(collision.get_collider_rid())
-		var tile = tile_map.get_cell_tile_data(coord)
-		if tile.get_custom_data("kills"):
-			return true
-	
-	#print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
-	#
-	return false"""
-	
+
 func bounce():
 	#neg is up
 	var bounce_dir = Vector2.UP.rotated(rotation)
@@ -102,7 +90,7 @@ func bounce():
 	velocity = bounce_dir * (bounce_mag)
 
 	audio_player.play(0)
-	
+
 func _ready() -> void:
 	start_at_spawn()
 	floor_max_angle = MAX_ANGLE
