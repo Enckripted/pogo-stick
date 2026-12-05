@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bg07pyikmg1j8" path="res://ui/game_ui.gd" id="1_ue6oa"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=361409022]
+[node name="GameUi" type="CanvasLayer" unique_id=361409022]
 
 [node name="GameUi" type="Control" parent="." unique_id=639860585]
 layout_mode = 3
@@ -14,6 +14,7 @@ grow_vertical = 2
 script = ExtResource("1_ue6oa")
 
 [node name="DiedUi" type="Control" parent="GameUi" unique_id=1457218288]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -53,3 +54,74 @@ theme_override_font_sizes/font_size = 42
 text = "You died!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="LevelComplete" type="Control" parent="GameUi" unique_id=1108238991]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LabelTime" type="Label" parent="GameUi/LevelComplete" unique_id=413930946]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 465.0
+offset_top = 392.5
+offset_right = 719.0
+offset_bottom = 438.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+text = "Time: 99:99.9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelContinue" type="Label" parent="GameUi/LevelComplete" unique_id=1602426451]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 465.0
+offset_top = 442.5
+offset_right = 719.0
+offset_bottom = 488.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+text = "[Space] to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelFinish" type="Label" parent="GameUi/LevelComplete" unique_id=453427343]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 498.0
+offset_top = 186.5
+offset_right = 686.0
+offset_bottom = 244.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Level complete!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StopwatchLabel" type="Label" parent="GameUi" unique_id=341851235]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "0:00.0"
+horizontal_alignment = 2

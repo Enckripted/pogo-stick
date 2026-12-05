@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://assets/Tileset_Cave.png" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cermmqsetpvx1" path="res://levels/level2.tscn" id="4_ua5ty"]
 [ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="5_61w3m"]
+[ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="6_pdpul"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ua5ty"]
 texture = ExtResource("4_1bvp3")
@@ -79,3 +80,6 @@ position = Vector2(-23, 407)
 next_scene = ExtResource("4_ua5ty")
 
 [node name="CanvasLayer" parent="." unique_id=361409022 instance=ExtResource("5_61w3m")]
+
+[node name="Stopwatch" type="Node" parent="." unique_id=1599713931]
+script = ExtResource("6_pdpul")

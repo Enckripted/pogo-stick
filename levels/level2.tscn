@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_qyb5k"]
 [ext_resource type="PackedScene" uid="uid://df8et1qenu7tm" path="res://levels/level3.tscn" id="4_py88r"]
 [ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="5_g1dg4"]
+[ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="6_s1bpp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_p1d34")
@@ -80,3 +81,6 @@ position = Vector2(-39, 471)
 next_scene = ExtResource("4_py88r")
 
 [node name="CanvasLayer" parent="." unique_id=361409022 instance=ExtResource("5_g1dg4")]
+
+[node name="Stopwatch" type="Node" parent="." unique_id=1325630074]
+script = ExtResource("6_s1bpp")

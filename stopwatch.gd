@@ -1,3 +1,4 @@
+class_name Stopwatch
 extends Node
 
 @export var start_on_ready := true
@@ -19,4 +20,5 @@ func _ready() -> void:
 		start()
 
 func _process(delta: float) -> void:
-	elapsed += delta
+	if running:
+		elapsed += delta
