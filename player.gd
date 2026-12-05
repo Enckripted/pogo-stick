@@ -50,6 +50,8 @@ func despawn_ragdoll():
 	current_ragdoll = null
 
 func kill_player():
+	if dead:
+		return
 	dead = true
 	sprite.visible = false
 	spawn_ragdoll()
@@ -64,7 +66,9 @@ func respawn_player():
 func collision_should_kill(collision: KinematicCollision2D) -> bool:
 	if collision.get_collider() != self:
 		return true
-	return false
+
+	var angle = collision.get_angle(up_direction)
+	return angle > deg_to_rad(floor_max_angle)
 	"""
 	if collision.get_collider() is TileMapLayer:
 		var tile_map = collision.get_collider() as TileMapLayer
@@ -74,8 +78,7 @@ func collision_should_kill(collision: KinematicCollision2D) -> bool:
 			return true
 	
 	#print("angle ",rad_to_deg(collision.get_angle(up_direction)), " bad is ", floor_max_angle)
-	#var angle = collision.get_angle(up_direction)
-	#return angle > deg_to_rad(floor_max_angle)
+	#
 	return false"""
 	
 func bounce():
