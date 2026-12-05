@@ -78,7 +78,7 @@ MIN_BOUNCE_VEL = 110.0
 position = Vector2(-435, 395)
 
 [node name="FinishArea" parent="." unique_id=1325383248 instance=ExtResource("3_qyb5k")]
-position = Vector2(-39, 471)
+position = Vector2(-39, 472)
 next_scene = ExtResource("4_py88r")
 
 [node name="CanvasLayer" parent="." unique_id=361409022 instance=ExtResource("5_g1dg4")]

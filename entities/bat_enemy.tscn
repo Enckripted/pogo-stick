@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ccsc85cbs5gg1"]
 
 [ext_resource type="Script" uid="uid://dm03vo1o5aaub" path="res://entities/bat_enemy.gd" id="1_crms7"]
-[ext_resource type="Texture2D" uid="uid://btxpi8iuli1oh" path="res://assets/icon.svg" id="2_sv6ak"]
+[ext_resource type="Texture2D" uid="uid://hcp0tbesv2rx" path="res://sprites/bat.png" id="2_crms7"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
-size = Vector2(14, 14)
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4iww"]
+radius = 6.0
 
 [node name="BatEnemy" type="PathFollow2D" unique_id=1664211470]
 rotates = false
@@ -17,8 +17,8 @@ collision_layer = 2
 collision_mask = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="BatArea" unique_id=1245070247]
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("2_sv6ak")
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_crms7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BatArea" unique_id=2024540364]
-shape = SubResource("RectangleShape2D_ty0te")
+shape = SubResource("CircleShape2D_g4iww")
