@@ -1,13 +1,14 @@
 [gd_scene format=4 uid="uid://b450ghmgcy8d0"]
 
 [ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="1_63c5o"]
-[ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://player.tscn" id="1_ew5uy"]
+[ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://entities/player/player.tscn" id="1_ew5uy"]
 [ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="1_p5284"]
-[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://terrain.tscn" id="2_ew5uy"]
+[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://levels/terrain.tscn" id="2_ew5uy"]
 [ext_resource type="TileSet" uid="uid://d0ojvrovednj3" path="res://assets/cave_tileset.tres" id="3_satuh"]
-[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://background.tscn" id="5_46036"]
+[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://levels/background.tscn" id="5_46036"]
 
-[node name="Main" type="Node2D" unique_id=1311336648]
+[node name="Level" type="Node2D" unique_id=1311336648]
+metadata/level_id = 0
 
 [node name="Stopwatch" type="Node" parent="." unique_id=210323713]
 script = ExtResource("1_p5284")

@@ -2,7 +2,16 @@ extends Area2D
 
 @export var next_scene: PackedScene
 
+@onready var stopwatch := get_tree().current_scene.get_node("Stopwatch") as Stopwatch
+
 var won := false
+
+func win(player: Player):
+	player.win.emit()
+	won = true
+
+	var level_id = get_tree().current_scene.get_meta("level_id") as int
+	BestTimes.post_time(level_id, stopwatch.elapsed)
 
 func next_level():
 	get_tree().change_scene_to_packed(next_scene)
@@ -17,8 +26,8 @@ func _on_body_entered(body: PhysicsBody2D):
 	var player = body as Player
 	if player.dead:
 		return
-	player.win.emit()
-	won = true
+	win(player)
+	
 
 func _ready() -> void:
 	if not next_scene:

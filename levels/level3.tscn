@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://df8et1qenu7tm"]
 
 [ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://assets/Tileset_Cave.png" id="1_0fm5q"]
-[ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://player.tscn" id="2_cpie4"]
+[ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://entities/player/player.tscn" id="2_cpie4"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_udvx3"]
 [ext_resource type="PackedScene" uid="uid://cfqm3icavdt1v" path="res://levels/level4.tscn" id="4_6uckl"]
-[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://background.tscn" id="5_6uckl"]
+[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://levels/background.tscn" id="5_6uckl"]
 [ext_resource type="PackedScene" uid="uid://ccsc85cbs5gg1" path="res://entities/bat_enemy.tscn" id="5_cpie4"]
 [ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="6_udvx3"]
 [ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="7_1xfnq"]
@@ -69,7 +69,8 @@ _data = {
 }
 point_count = 2
 
-[node name="Main" type="Node2D" unique_id=527667796]
+[node name="Level" type="Node2D" unique_id=527667796]
+metadata/level_id = 2
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=535440755]
 position = Vector2(1, 0)

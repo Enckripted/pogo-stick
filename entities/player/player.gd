@@ -41,6 +41,9 @@ func _on_win():
 	rotation = 0
 	won = true
 
+	var stopwatch = get_tree().current_scene.get_node("Stopwatch") as Stopwatch
+	stopwatch.stop()
+
 func start_at_spawn():
 	if not spawn_point:
 		printerr("No spawn point set.")

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://i3souwahtjyo" path="res://sprites/bounce_temp.png" id="1_ket05"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="2_iambg"]
 [ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/scene_travel_button.tscn" id="2_wct7o"]
-[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://terrain.tscn" id="3_mhju0"]
+[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://levels/terrain.tscn" id="3_mhju0"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=285668787]
 
@@ -116,6 +116,7 @@ text = "Follow the red flags so you can make it back home and beat the game!"
 
 [node name="FinishArea" parent="Panel3" unique_id=1325383248 instance=ExtResource("2_iambg")]
 position = Vector2(206, 120)
+scale = Vector2(2, 2)
 next_scene = ExtResource("3_mhju0")
 
 [node name="SceneTravelButton" parent="." unique_id=76028848 instance=ExtResource("2_wct7o")]

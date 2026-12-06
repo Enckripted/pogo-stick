@@ -22,7 +22,8 @@ _data = {
 }
 point_count = 2
 
-[node name="Main" unique_id=1311336648 instance=ExtResource("1_cqjvr")]
+[node name="Level" unique_id=1311336648 instance=ExtResource("1_cqjvr")]
+metadata/level_id = 3
 
 [node name="Spawn" parent="." index="2" unique_id=319372789]
 position = Vector2(-80, 14)

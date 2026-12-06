@@ -16,6 +16,7 @@ func get_time_text(secs: float) -> String:
 
 func _process(_delta: float) -> void:
 	stopwatch_label.text = get_time_text(stopwatch.elapsed)
+	final_time_label.text = "Time: %s" % get_time_text(stopwatch.elapsed)
 
 	assert(not (player.won and player.dead))
 	won_ui.visible = player.won
