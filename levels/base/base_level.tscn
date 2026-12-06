@@ -1,0 +1,26 @@
+[gd_scene format=4 uid="uid://b450ghmgcy8d0"]
+
+[ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="1_goutf"]
+[ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://entities/player/player.tscn" id="2_nl5ya"]
+[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://levels/base/terrain.tscn" id="3_g7fxb"]
+[ext_resource type="TileSet" uid="uid://d0ojvrovednj3" path="res://assets/cave_tileset.tres" id="4_f8cnp"]
+[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://levels/base/background.tscn" id="5_pinsi"]
+[ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="6_nnlbc"]
+
+[node name="Level" type="Node2D" unique_id=1311336648]
+metadata/level_id = 0
+
+[node name="Stopwatch" type="Node" parent="." unique_id=210323713]
+script = ExtResource("1_goutf")
+
+[node name="Player" parent="." unique_id=1838598695 instance=ExtResource("2_nl5ya")]
+
+[node name="Spawn" type="Node2D" parent="." unique_id=319372789]
+
+[node name="Terrain" parent="." unique_id=1765638203 instance=ExtResource("3_g7fxb")]
+tile_map_data = PackedByteArray("AAD8/wMAAAABAAAAAAD9/wMAAAABAAAAAAD+/wMAAAABAAAAAAD//wMAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAIAAAAAAAMAAAAFAAIAAAAAAAMAAAAEAAMAAAABAAAAAAAFAAMAAAABAAAAAAD7/wMAAAABAAAAAAD6/wMAAAABAAAAAAA=")
+tile_set = ExtResource("4_f8cnp")
+
+[node name="Background" parent="." unique_id=338889823 instance=ExtResource("5_pinsi")]
+
+[node name="GameUi" parent="." unique_id=639860585 instance=ExtResource("6_nnlbc")]

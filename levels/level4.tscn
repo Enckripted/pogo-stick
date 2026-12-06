@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cfqm3icavdt1v"]
 
-[ext_resource type="PackedScene" uid="uid://b450ghmgcy8d0" path="res://levels/base_level.tscn" id="1_cqjvr"]
+[ext_resource type="PackedScene" uid="uid://b450ghmgcy8d0" path="res://levels/base/base_level.tscn" id="1_cqjvr"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_3cb6x"]
 [ext_resource type="PackedScene" uid="uid://ccsc85cbs5gg1" path="res://entities/bat_enemy.tscn" id="5_mdw0g"]
 

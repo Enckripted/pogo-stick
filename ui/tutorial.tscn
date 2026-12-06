@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://i3souwahtjyo" path="res://sprites/bounce_temp.png" id="1_ket05"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="2_iambg"]
-[ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/scene_travel_button.tscn" id="2_wct7o"]
-[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://levels/terrain.tscn" id="3_mhju0"]
+[ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/components/scene_travel_button.tscn" id="2_wct7o"]
+[ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://levels/base/terrain.tscn" id="3_mhju0"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=285668787]
 

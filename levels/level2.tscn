@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://df8et1qenu7tm" path="res://levels/level3.tscn" id="4_py88r"]
 [ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="5_g1dg4"]
 [ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="6_s1bpp"]
-[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://levels/background.tscn" id="7_76ugp"]
+[ext_resource type="PackedScene" uid="uid://bh1061a86eq63" path="res://levels/base/background.tscn" id="7_76ugp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_p1d34")

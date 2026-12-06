@@ -1,3 +1,4 @@
+class_name SceneTravelButton
 extends Button
 
 @export var scene_path: String

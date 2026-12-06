@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djutcfekes7ce"]
 
-[ext_resource type="Script" uid="uid://csftbcxyaep2l" path="res://ui/scene_travel_button.gd" id="1_lgku2"]
+[ext_resource type="Script" uid="uid://csftbcxyaep2l" path="res://ui/components/scene_travel_button.gd" id="1_lgku2"]
 [ext_resource type="AudioStream" uid="uid://bn2petrtdl1b4" path="res://sounds/mouse_click.wav" id="2_vn0c8"]
 
 [node name="SceneTravelButton" type="Button" unique_id=76028848]

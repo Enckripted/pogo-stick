@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b0uiou0r7j22q"]
+
+[ext_resource type="Script" uid="uid://bc6ouxyngb3y8" path="res://ui/components/level_select_node.gd" id="1_q4nwh"]
+[ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/components/scene_travel_button.tscn" id="2_xf0lc"]
+
+[node name="LevelSelectNode" type="Control" unique_id=402226461]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1092.0
+offset_bottom = -588.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q4nwh")
+
+[node name="SceneTravelButton" parent="." unique_id=76028848 instance=ExtResource("2_xf0lc")]
+layout_mode = 0
+offset_left = 10.0
+offset_right = 50.0
+offset_bottom = 40.0
+text = "1
+"
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1441558284]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 60.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 14
+text = "1:36.5"
+horizontal_alignment = 1

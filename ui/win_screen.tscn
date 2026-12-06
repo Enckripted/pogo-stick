@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bykdrnmesia80"]
 
-[ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/scene_travel_button.tscn" id="4_mo1rg"]
+[ext_resource type="PackedScene" uid="uid://djutcfekes7ce" path="res://ui/components/scene_travel_button.tscn" id="4_mo1rg"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=285668787]
 
