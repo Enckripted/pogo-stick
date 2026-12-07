@@ -22,3 +22,6 @@ func _process(_delta: float) -> void:
 	won_ui.visible = player.won
 	stopwatch_label.visible = not player.won
 	died_ui.visible = player.dead
+
+	if (player.dead or player.won) and Input.is_action_just_pressed("ui_cancel"):
+		get_tree().change_scene_to_file(Globals.MAIN_MENU_PATH)

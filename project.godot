@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 BestTimes="*uid://x7m2t7xecjo6"
+Globals="*uid://d3n1nhudw2cw6"
 
 [display]
 
