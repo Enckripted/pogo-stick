@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b450ghmgcy8d0"]
 
 [ext_resource type="Script" uid="uid://qwkfv5ome1nb" path="res://stopwatch.gd" id="1_goutf"]
+[ext_resource type="Script" uid="uid://daxjxq8oiyi86" path="res://levels/base/level.gd" id="1_nl5ya"]
 [ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://entities/player/player.tscn" id="2_nl5ya"]
 [ext_resource type="PackedScene" uid="uid://bkqoyfj63hsmt" path="res://levels/base/terrain.tscn" id="3_g7fxb"]
 [ext_resource type="TileSet" uid="uid://d0ojvrovednj3" path="res://assets/cave_tileset.tres" id="4_f8cnp"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bewbuk2m1nycs" path="res://ui/game_ui.tscn" id="6_nnlbc"]
 
 [node name="Level" type="Node2D" unique_id=1311336648]
+script = ExtResource("1_nl5ya")
 metadata/level_id = 0
 
 [node name="Stopwatch" type="Node" parent="." unique_id=210323713]

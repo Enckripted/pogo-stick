@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://qtg1333obcel"]
 
 [ext_resource type="PackedScene" uid="uid://c7rk0rcenu1lr" path="res://entities/player/player.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://daxjxq8oiyi86" path="res://levels/base/level.gd" id="1_045es"]
 [ext_resource type="PackedScene" uid="uid://15k28ge8s48o" path="res://entities/finish_area.tscn" id="3_b3oru"]
 [ext_resource type="Texture2D" uid="uid://bhxkyi8nuhvc3" path="res://assets/Tileset_Cave.png" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cermmqsetpvx1" path="res://levels/level2.tscn" id="4_ua5ty"]
@@ -63,6 +64,8 @@ custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_ua5ty")
 
 [node name="Level" type="Node2D" unique_id=527667796]
+script = ExtResource("1_045es")
+next_scene = ExtResource("4_ua5ty")
 metadata/level_id = 0
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=535440755]

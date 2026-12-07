@@ -1,8 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-signal die
-signal win
+signal hit
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -26,23 +25,18 @@ const JUMP_VELOCITY = -400.0
 @onready var audio_player := $BounceSoundStream as AudioStreamPlayer2D
 @onready var pogo_area := $Pogo as Area2D
 @onready var spawn_point := get_tree().current_scene.get_node("Spawn") as Node2D
+@onready var level := get_tree().current_scene as Level
 
-var dead := false
-var won := false
 var current_ragdoll: RigidBody2D
 
 func _pogo_on_body_enter(_body: Node2D):
-	if dead or won:
+	if level.player_died or level.player_won:
 		return
 	bounce()
 
 func _on_win():
 	velocity = Vector2.ZERO
 	rotation = 0
-	won = true
-
-	var stopwatch = get_tree().current_scene.get_node("Stopwatch") as Stopwatch
-	stopwatch.stop()
 
 func start_at_spawn():
 	if not spawn_point:
@@ -53,6 +47,7 @@ func start_at_spawn():
 	rotation = 0
 
 func spawn_ragdoll():
+	visible = false
 	current_ragdoll = ragdoll_scene.instantiate()
 	current_ragdoll.position = position
 	current_ragdoll.rotation = rotation
@@ -61,23 +56,16 @@ func spawn_ragdoll():
 	get_tree().current_scene.add_child(current_ragdoll)
 
 func despawn_ragdoll():
+	visible = true
 	current_ragdoll.queue_free()
 	current_ragdoll = null
 
 func try_kill_player():
-	if GOD_MODE or won or dead:
+	if GOD_MODE or level.player_died or level.player_won:
 		return
-	dead = true
-	sprite.visible = false
+	
+	level.player_die.emit()
 	spawn_ragdoll()
-
-func respawn_player():
-	get_tree().reload_current_scene()
-	"""dead = false
-	sprite.visible = true
-	start_at_spawn()
-	if current_ragdoll:
-		despawn_ragdoll()"""
 
 func collision_should_kill(collision: KinematicCollision2D) -> bool:
 	if collision.get_collider() != self:
@@ -97,21 +85,15 @@ func bounce():
 func _ready() -> void:
 	start_at_spawn()
 	floor_max_angle = MAX_ANGLE
-	die.connect(try_kill_player)
-	win.connect(_on_win)
+	hit.connect(try_kill_player)
+	level.player_win.connect(_on_win)
 	pogo_area.body_entered.connect(_pogo_on_body_enter)
 
-func _process(_delta: float) -> void:
-	#TODO: create UI to show that the player is dead and press space to respawn
-	var accepted = Input.is_action_just_pressed("ui_accept") 
-	if dead and accepted:
-		respawn_player()
-
 func _physics_process(delta: float) -> void:
-	if dead: # if they are dead (and invisible) we dont want the camera to move
+	if level.player_died: # if they are dead (and invisible) we dont want the camera to move
 		return
 	
-	if not won:
+	if not level.player_won:
 		var direction := Input.get_axis("ui_left", "ui_right")
 		rotation += TURN_SPEED_RAD * direction * delta
 
